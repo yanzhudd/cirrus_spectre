@@ -1,0 +1,688 @@
+{
+  "name": "az",
+  "summary": "Azure CLI",
+  "children": [
+    {
+      "name": "login",
+      "summary": "Log in to Azure.",
+      "parameters": [
+        {
+          "name": "--username",
+          "aliases": [
+            "-u"
+          ],
+          "takesValue": true,
+          "summary": "User name (email or service principal)."
+        },
+        {
+          "name": "--password",
+          "aliases": [
+            "-p"
+          ],
+          "takesValue": true,
+          "summary": "Password or client secret."
+        },
+        {
+          "name": "--tenant",
+          "aliases": [
+            "-t"
+          ],
+          "takesValue": true,
+          "summary": "The AAD tenant."
+        },
+        {
+          "name": "--service-principal",
+          "takesValue": false,
+          "summary": "Log in as a service principal."
+        },
+        {
+          "name": "--use-device-code",
+          "takesValue": false,
+          "summary": "Use device code flow."
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "summary": "Log out to remove access to Azure subscriptions.",
+      "parameters": [
+        {
+          "name": "--username",
+          "aliases": [
+            "-u"
+          ],
+          "takesValue": true,
+          "summary": "Username to log out."
+        }
+      ]
+    },
+    {
+      "name": "account",
+      "summary": "Manage Azure subscription information.",
+      "children": [
+        {
+          "name": "show",
+          "summary": "Get the details of a subscription.",
+          "parameters": [
+            {
+              "name": "--subscription",
+              "aliases": [
+                "-s"
+              ],
+              "takesValue": true,
+              "summary": "Name or ID of subscription."
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "summary": "Get a list of subscriptions.",
+          "parameters": [
+            {
+              "name": "--all",
+              "takesValue": false,
+              "summary": "List all subscriptions."
+            },
+            {
+              "name": "--refresh",
+              "takesValue": false,
+              "summary": "Retrieve up-to-date subscriptions."
+            }
+          ]
+        },
+        {
+          "name": "set",
+          "summary": "Set a subscription as default.",
+          "parameters": [
+            {
+              "name": "--subscription",
+              "aliases": [
+                "-s"
+              ],
+              "takesValue": true,
+              "summary": "Name or ID of subscription."
+            }
+          ]
+        },
+        {
+          "name": "clear",
+          "summary": "Clear all subscriptions from CLI's local cache."
+        }
+      ]
+    },
+    {
+      "name": "group",
+      "summary": "Manage resource groups.",
+      "children": [
+        {
+          "name": "create",
+          "summary": "Create a new resource group.",
+          "parameters": [
+            {
+              "name": "--name",
+              "aliases": [
+                "-n"
+              ],
+              "takesValue": true,
+              "summary": "Resource group name."
+            },
+            {
+              "name": "--location",
+              "aliases": [
+                "-l"
+              ],
+              "takesValue": true,
+              "summary": "Location.",
+              "valueChoices": [
+                "eastus",
+                "westus",
+                "westus2",
+                "westeurope",
+                "northeurope",
+                "southeastasia",
+                "japaneast",
+                "australiaeast"
+              ]
+            },
+            {
+              "name": "--tags",
+              "takesValue": true,
+              "summary": "Space-separated tags."
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "summary": "Delete a resource group.",
+          "parameters": [
+            {
+              "name": "--name",
+              "aliases": [
+                "-n"
+              ],
+              "takesValue": true,
+              "summary": "Resource group name."
+            },
+            {
+              "name": "--yes",
+              "aliases": [
+                "-y"
+              ],
+              "takesValue": false,
+              "summary": "Do not prompt for confirmation."
+            },
+            {
+              "name": "--no-wait",
+              "takesValue": false,
+              "summary": "Do not wait for the long-running operation."
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "summary": "List resource groups.",
+          "parameters": [
+            {
+              "name": "--tag",
+              "takesValue": true,
+              "summary": "Tag filter."
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "summary": "Gets a resource group.",
+          "parameters": [
+            {
+              "name": "--name",
+              "aliases": [
+                "-n"
+              ],
+              "takesValue": true,
+              "summary": "Resource group name."
+            }
+          ]
+        },
+        {
+          "name": "exists",
+          "summary": "Checks whether a resource group exists."
+        },
+        {
+          "name": "update",
+          "summary": "Update a resource group."
+        }
+      ]
+    },
+    {
+      "name": "vm",
+      "summary": "Manage Linux or Windows virtual machines.",
+      "children": [
+        {
+          "name": "create",
+          "summary": "Create an Azure Virtual Machine.",
+          "parameters": [
+            {
+              "name": "--name",
+              "aliases": [
+                "-n"
+              ],
+              "takesValue": true,
+              "summary": "Name of the VM."
+            },
+            {
+              "name": "--resource-group",
+              "aliases": [
+                "-g"
+              ],
+              "takesValue": true,
+              "summary": "Name of resource group."
+            },
+            {
+              "name": "--image",
+              "takesValue": true,
+              "summary": "OS image URN/alias.",
+              "valueChoices": [
+                "Ubuntu2204",
+                "Ubuntu2404",
+                "Debian12",
+                "CentOS85Gen2",
+                "RHEL9",
+                "Win2022Datacenter",
+                "Win2019Datacenter"
+              ]
+            },
+            {
+              "name": "--size",
+              "takesValue": true,
+              "summary": "VM size.",
+              "valueChoices": [
+                "Standard_B1s",
+                "Standard_B2s",
+                "Standard_D2s_v5",
+                "Standard_D4s_v5",
+                "Standard_E2s_v5"
+              ]
+            },
+            {
+              "name": "--admin-username",
+              "takesValue": true,
+              "summary": "Admin username."
+            },
+            {
+              "name": "--generate-ssh-keys",
+              "takesValue": false,
+              "summary": "Generate SSH public/private key files."
+            },
+            {
+              "name": "--location",
+              "aliases": [
+                "-l"
+              ],
+              "takesValue": true,
+              "summary": "Location.",
+              "valueChoices": [
+                "eastus",
+                "westus",
+                "westus2",
+                "westeurope",
+                "northeurope",
+                "southeastasia",
+                "japaneast",
+                "australiaeast"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "summary": "List details of VMs.",
+          "parameters": [
+            {
+              "name": "--resource-group",
+              "aliases": [
+                "-g"
+              ],
+              "takesValue": true,
+              "summary": "Resource group."
+            },
+            {
+              "name": "--show-details",
+              "aliases": [
+                "-d"
+              ],
+              "takesValue": false,
+              "summary": "Show more details."
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "summary": "Get the details of a VM.",
+          "parameters": [
+            {
+              "name": "--name",
+              "aliases": [
+                "-n"
+              ],
+              "takesValue": true
+            },
+            {
+              "name": "--resource-group",
+              "aliases": [
+                "-g"
+              ],
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "start",
+          "summary": "Start a stopped VM."
+        },
+        {
+          "name": "stop",
+          "summary": "Power off a VM."
+        },
+        {
+          "name": "restart",
+          "summary": "Restart a VM."
+        },
+        {
+          "name": "deallocate",
+          "summary": "Deallocate a VM."
+        },
+        {
+          "name": "delete",
+          "summary": "Delete a VM."
+        },
+        {
+          "name": "list-sizes",
+          "summary": "List available VM sizes for a location."
+        },
+        {
+          "name": "list-ip-addresses",
+          "summary": "List IP addresses for VMs."
+        }
+      ]
+    },
+    {
+      "name": "storage",
+      "summary": "Manage Azure Cloud Storage resources.",
+      "children": [
+        {
+          "name": "account",
+          "summary": "Manage storage accounts.",
+          "children": [
+            {
+              "name": "create",
+              "summary": "Create a storage account."
+            },
+            {
+              "name": "list",
+              "summary": "List storage accounts."
+            },
+            {
+              "name": "show",
+              "summary": "Show a storage account."
+            },
+            {
+              "name": "delete",
+              "summary": "Delete a storage account."
+            },
+            {
+              "name": "keys",
+              "summary": "Manage storage account keys.",
+              "children": [
+                {
+                  "name": "list",
+                  "summary": "List access keys."
+                },
+                {
+                  "name": "renew",
+                  "summary": "Regenerate a storage account key."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "blob",
+          "summary": "Manage object storage for unstructured data.",
+          "children": [
+            {
+              "name": "upload",
+              "summary": "Upload a file to a blob."
+            },
+            {
+              "name": "download",
+              "summary": "Download a blob."
+            },
+            {
+              "name": "list",
+              "summary": "List blobs in a container."
+            },
+            {
+              "name": "delete",
+              "summary": "Delete a blob."
+            }
+          ]
+        },
+        {
+          "name": "container",
+          "summary": "Manage blob storage containers.",
+          "children": [
+            {
+              "name": "create",
+              "summary": "Create a container."
+            },
+            {
+              "name": "list",
+              "summary": "List containers."
+            },
+            {
+              "name": "delete",
+              "summary": "Delete a container."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "network",
+      "summary": "Manage Azure Network resources.",
+      "children": [
+        {
+          "name": "vnet",
+          "summary": "Manage virtual networks.",
+          "children": [
+            {
+              "name": "create",
+              "summary": "Create a vnet."
+            },
+            {
+              "name": "list",
+              "summary": "List vnets."
+            },
+            {
+              "name": "delete",
+              "summary": "Delete a vnet."
+            },
+            {
+              "name": "subnet",
+              "summary": "Manage subnets.",
+              "children": [
+                {
+                  "name": "create",
+                  "summary": "Create a subnet."
+                },
+                {
+                  "name": "list",
+                  "summary": "List subnets."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "nsg",
+          "summary": "Manage Network Security Groups.",
+          "children": [
+            {
+              "name": "create",
+              "summary": "Create an NSG."
+            },
+            {
+              "name": "list",
+              "summary": "List NSGs."
+            }
+          ]
+        },
+        {
+          "name": "public-ip",
+          "summary": "Manage public IP addresses.",
+          "children": [
+            {
+              "name": "create",
+              "summary": "Create a public IP."
+            },
+            {
+              "name": "list",
+              "summary": "List public IPs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "aks",
+      "summary": "Manage Azure Kubernetes Services.",
+      "children": [
+        {
+          "name": "create",
+          "summary": "Create a managed Kubernetes cluster."
+        },
+        {
+          "name": "list",
+          "summary": "List managed Kubernetes clusters."
+        },
+        {
+          "name": "show",
+          "summary": "Show details of a managed Kubernetes cluster."
+        },
+        {
+          "name": "delete",
+          "summary": "Delete a managed Kubernetes cluster."
+        },
+        {
+          "name": "get-credentials",
+          "summary": "Get credentials for a managed cluster."
+        },
+        {
+          "name": "scale",
+          "summary": "Scale the node pool."
+        },
+        {
+          "name": "upgrade",
+          "summary": "Upgrade the cluster."
+        }
+      ]
+    },
+    {
+      "name": "webapp",
+      "summary": "Manage web apps.",
+      "children": [
+        {
+          "name": "create",
+          "summary": "Create a web app."
+        },
+        {
+          "name": "list",
+          "summary": "List web apps."
+        },
+        {
+          "name": "delete",
+          "summary": "Delete a web app."
+        },
+        {
+          "name": "deploy",
+          "summary": "Deploys a zip/war/tar file."
+        },
+        {
+          "name": "log",
+          "summary": "Manage web app logs.",
+          "children": [
+            {
+              "name": "tail",
+              "summary": "Stream web app logs."
+            },
+            {
+              "name": "download",
+              "summary": "Download web app logs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "keyvault",
+      "summary": "Manage KeyVault keys, secrets, and certificates.",
+      "children": [
+        {
+          "name": "create",
+          "summary": "Create a KeyVault."
+        },
+        {
+          "name": "list",
+          "summary": "List KeyVaults."
+        },
+        {
+          "name": "secret",
+          "summary": "Manage secrets.",
+          "children": [
+            {
+              "name": "set",
+              "summary": "Set a secret."
+            },
+            {
+              "name": "show",
+              "summary": "Show a secret."
+            },
+            {
+              "name": "list",
+              "summary": "List secrets."
+            },
+            {
+              "name": "delete",
+              "summary": "Delete a secret."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "summary": "Show the versions of Azure CLI modules and extensions."
+    },
+    {
+      "name": "upgrade",
+      "summary": "Upgrade Azure CLI and extensions."
+    },
+    {
+      "name": "find",
+      "summary": "I'm an AI robot, my advice is based on our Azure docs."
+    }
+  ],
+  "globalParameters": [
+    {
+      "name": "--help",
+      "aliases": [
+        "-h"
+      ],
+      "takesValue": false,
+      "summary": "Show this help message and exit."
+    },
+    {
+      "name": "--output",
+      "aliases": [
+        "-o"
+      ],
+      "takesValue": true,
+      "summary": "Output format.",
+      "valueChoices": [
+        "json",
+        "jsonc",
+        "yaml",
+        "yamlc",
+        "table",
+        "tsv",
+        "none"
+      ]
+    },
+    {
+      "name": "--query",
+      "takesValue": true,
+      "summary": "JMESPath query string."
+    },
+    {
+      "name": "--verbose",
+      "takesValue": false,
+      "summary": "Increase logging verbosity."
+    },
+    {
+      "name": "--debug",
+      "takesValue": false,
+      "summary": "Increase logging verbosity to show all debug logs."
+    },
+    {
+      "name": "--only-show-errors",
+      "takesValue": false,
+      "summary": "Only show errors, suppressing warnings."
+    },
+    {
+      "name": "--subscription",
+      "takesValue": true,
+      "summary": "Name or ID of subscription."
+    }
+  ]
+}
+

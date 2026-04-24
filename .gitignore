@@ -1,0 +1,11 @@
+﻿# Build results
+bin/
+obj/
+
+# IDE configuration
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
