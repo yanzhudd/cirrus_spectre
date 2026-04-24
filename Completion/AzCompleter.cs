@@ -63,8 +63,8 @@ public sealed class AzCompleter
             }
         }
 
-        // Leading "az" is optional; swallow it if the user typed it.
-        if (positional.Count > 0 && positional[0].Equals("az", StringComparison.OrdinalIgnoreCase))
+        // Leading "azv2" is optional; swallow it if the user typed it.
+        if (positional.Count > 0 && positional[0].Equals("azv2", StringComparison.OrdinalIgnoreCase))
             positional.RemoveAt(0);
 
         var node = _root;

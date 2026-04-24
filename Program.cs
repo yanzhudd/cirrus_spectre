@@ -1,10 +1,10 @@
 ﻿using Spectre.Console;
 using SpectreDraft.Completion;
 
-AnsiConsole.MarkupLine("[bold]Azure CLI autocomplete[/] — start typing a command. [grey](Esc or Ctrl+C to cancel)[/]");
+AnsiConsole.MarkupLine("[bold]Cirrus[/] — start typing a command. [grey](Esc or Ctrl+C to cancel)[/]");
 
 var completer = new AzCompleter(AzCommandTree.LoadEmbedded());
-var prompt = new AutocompletePrompt("az ", completer);
+var prompt = new AutocompletePrompt("azv2 ", completer);
 
 var commandLine = prompt.Show();
 
@@ -14,4 +14,4 @@ if (string.IsNullOrWhiteSpace(commandLine))
     return;
 }
 
-AnsiConsole.MarkupLine($"[green]Would run:[/] [bold]az {Markup.Escape(commandLine)}[/]");
+AnsiConsole.MarkupLine($"[green]Would run:[/] [bold]azv2 {Markup.Escape(commandLine)}[/]");
